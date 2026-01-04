@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="ChatOrcozol" Class="dbChatDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=everton-pc\s_express;Initial Catalog=ChatOrcozol;Integrated Security=True;User ID=chatOrc" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="ChatOrcozolConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.tbChatHistorico" Member="tbChatHistoricos">
+    <Type Name="tbChatHistorico">
+      <Column Name="idChatHistorico" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="dt" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="msg" Type="System.String" DbType="VarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="Us_ID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="idCliente" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="iFrom" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="iTo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="toName" Type="System.String" DbType="VarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="fromName" Type="System.String" DbType="VarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="idSala" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="tbSala_tbChatHistorico" Member="tbSala" ThisKey="idSala" OtherKey="idSala" Type="tbSala" IsForeignKey="true" />
+      <Association Name="tbCliente_tbChatHistorico" Member="tbCliente" ThisKey="idCliente" OtherKey="idCliente" Type="tbCliente" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbSala" Member="tbSalas">
+    <Type Name="tbSala">
+      <Column Name="idSala" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="salaDt" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="idCliente" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="User_Id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ativo" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="nomeUsuario" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="nomeCliente" Type="System.String" DbType="VarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="dtDesativacao" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="tbSala_tbChatHistorico" Member="tbChatHistoricos" ThisKey="idSala" OtherKey="idSala" Type="tbChatHistorico" />
+      <Association Name="tbCliente_tbSala" Member="tbCliente" ThisKey="idCliente" OtherKey="idCliente" Type="tbCliente" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbCliente" Member="tbClientes">
+    <Type Name="tbCliente">
+      <Column Name="idCliente" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="cliente" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="email" Type="System.String" DbType="VarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="cpf" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="dt" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Association Name="tbCliente_tbChatHistorico" Member="tbChatHistoricos" ThisKey="idCliente" OtherKey="idCliente" Type="tbChatHistorico" />
+      <Association Name="tbCliente_tbSala" Member="tbSalas" ThisKey="idCliente" OtherKey="idCliente" Type="tbSala" />
+    </Type>
+  </Table>
+</Database>

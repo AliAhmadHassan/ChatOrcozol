@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="dbChat">
+  <DataContextMoniker Name="/dbChatDataContext" />
+  <nestedChildShapes>
+    <classShape Id="df1c458c-c6b5-40ef-95dd-ac5e9c04943d" absoluteBounds="6.25, 2.625, 2, 2.7324039713541666">
+      <DataClassMoniker Name="/dbChatDataContext/tbChatHistorico" />
+      <nestedChildShapes>
+        <elementListCompartment Id="aee2aebe-8f94-4fc6-8c7a-d1ff6f441385" absoluteBounds="6.265, 3.085, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="dc83261d-40fd-455f-bc90-5305e14e614e" absoluteBounds="3.5, 2.875, 2, 2.3478011067708331">
+      <DataClassMoniker Name="/dbChatDataContext/tbSala" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ef908fc9-7b1e-4cfe-9205-463cd357c450" absoluteBounds="3.515, 3.335, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="f6f30239-0ab4-49bd-acd8-ec4866d36827" absoluteBounds="0.75, 3.125, 2, 1.7708968098958327">
+      <DataClassMoniker Name="/dbChatDataContext/tbCliente" />
+      <nestedChildShapes>
+        <elementListCompartment Id="b7f0fdc8-005e-460d-9327-df4ede6f2060" absoluteBounds="0.765, 3.585, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(5.5 : 4.04890055338542); (6.25 : 4.04890055338542)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/dbChatDataContext/tbSala/tbSala_tbChatHistorico" />
+      <nodes>
+        <classShapeMoniker Id="dc83261d-40fd-455f-bc90-5305e14e614e" />
+        <classShapeMoniker Id="df1c458c-c6b5-40ef-95dd-ac5e9c04943d" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(1.75 : 4.89589680989583); (1.75 : 5.3213525390625); (6.25 : 5.3213525390625)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/dbChatDataContext/tbCliente/tbCliente_tbChatHistorico" />
+      <nodes>
+        <classShapeMoniker Id="f6f30239-0ab4-49bd-acd8-ec4866d36827" />
+        <classShapeMoniker Id="df1c458c-c6b5-40ef-95dd-ac5e9c04943d" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 4.01044840494792); (3.5 : 4.01044840494792)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/dbChatDataContext/tbCliente/tbCliente_tbSala" />
+      <nodes>
+        <classShapeMoniker Id="f6f30239-0ab4-49bd-acd8-ec4866d36827" />
+        <classShapeMoniker Id="dc83261d-40fd-455f-bc90-5305e14e614e" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>
